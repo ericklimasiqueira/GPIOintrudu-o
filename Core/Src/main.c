@@ -57,15 +57,16 @@ static void MX_GPIO_Init(void);
 
 /* USER CODE END 0 */
 
-int j;
-
 /**
   * @brief  The application entry point.
   * @retval int
   */
 int main(void)
 {
-	uint16_t leds = 0;
+	uint16_t contador = 0;
+	uint32_t btn_atual;
+
+
 
 
   /* USER CODE BEGIN 1 */
@@ -98,33 +99,51 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+    /* USER CODE END WHILE */
+	  HAL_GPIO_WritePin(GPIOC, LEDSTM_Pin, 1);
+	  HAL_Delay(205);
+	  HAL_GPIO_WritePin(GPIOC, LEDSTM_Pin, 0);
+	  HAL_Delay(205);
 
 
-	  if(!HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_8))
-	  {
-	      HAL_GPIO_WritePin(GPIOB, leds, 0);
-	      HAL_GPIO_WritePin(GPIOA, leds, 0);
 
-	      if(leds == 0) {
-	              leds = GPIO_PIN_8;
-	          } else if (leds == GPIO_PIN_8) {
-	              leds = GPIO_PIN_7;
-	          } else if (leds == GPIO_PIN_7) {
-	              leds = GPIO_PIN_12;
-	          } else if (leds == GPIO_PIN_12) {
-	              leds = GPIO_PIN_11;
-	          } else if (leds == GPIO_PIN_11) {
-	              leds = GPIO_PIN_10;
-	          } else if (leds == GPIO_PIN_10) {
-	              leds = 0;
-	          }
+	  btn_atual = HAL_GPIO_ReadPin(GPIOA, BTN1_Pin);
 
-	      HAL_GPIO_WritePin(GPIOB, leds, 1);
-	      HAL_GPIO_WritePin(GPIOA, leds, 1);
+
+
+	  if(!btn_atual){
+		  HAL_Delay(20);
+
+		  contador++;
+
+		  if(contador > 5) contador = 0;
+	  }
+
+	  HAL_GPIO_WritePin(GPIOB, LED1_Pin, 0);
+	  HAL_GPIO_WritePin(GPIOB, LED2_Pin, 0);
+	  HAL_GPIO_WritePin(GPIOA, LED3_Pin, 0);
+	  HAL_GPIO_WritePin(GPIOA, LED4_Pin, 0);
+	  HAL_GPIO_WritePin(GPIOA, LED5_Pin, 0);
+
+
+	  if (contador == 1) {
+	      HAL_GPIO_WritePin(GPIOB, LED1_Pin, GPIO_PIN_SET);
+	  }
+	  else if (contador == 2) {
+	      HAL_GPIO_WritePin(GPIOB, LED2_Pin, GPIO_PIN_SET);
+	  }
+	  else if (contador == 3) {
+	      HAL_GPIO_WritePin(GPIOA, LED3_Pin, GPIO_PIN_SET);
+	  }
+	  else if (contador == 4) {
+	      HAL_GPIO_WritePin(GPIOA, LED4_Pin, GPIO_PIN_SET);
+	  }
+	  else if (contador == 5) {
+	      HAL_GPIO_WritePin(GPIOA, LED5_Pin, GPIO_PIN_SET);
 	  }
 
 
-	  HAL_Delay(200);
+    /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
 }
@@ -197,7 +216,7 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(LEDSTM_GPIO_Port, LEDSTM_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3|LED5_Pin|LED4_Pin|LED3_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, LED5_Pin|LED4_Pin|LED3_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, LED2_Pin|LED1_Pin, GPIO_PIN_RESET);
@@ -209,17 +228,17 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(LEDSTM_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : PA3 LED5_Pin LED4_Pin LED3_Pin */
-  GPIO_InitStruct.Pin = GPIO_PIN_3|LED5_Pin|LED4_Pin|LED3_Pin;
+  /*Configure GPIO pins : BTN2_Pin BTN1_Pin */
+  GPIO_InitStruct.Pin = BTN2_Pin|BTN1_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : LED5_Pin LED4_Pin LED3_Pin */
+  GPIO_InitStruct.Pin = LED5_Pin|LED4_Pin|LED3_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-  /*Configure GPIO pin : PA8 */
-  GPIO_InitStruct.Pin = GPIO_PIN_8;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /*Configure GPIO pins : LED2_Pin LED1_Pin */

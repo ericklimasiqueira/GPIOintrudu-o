@@ -59,6 +59,10 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define LEDSTM_Pin GPIO_PIN_13
 #define LEDSTM_GPIO_Port GPIOC
+#define BTN2_Pin GPIO_PIN_1
+#define BTN2_GPIO_Port GPIOA
+#define BTN1_Pin GPIO_PIN_6
+#define BTN1_GPIO_Port GPIOA
 #define LED5_Pin GPIO_PIN_10
 #define LED5_GPIO_Port GPIOA
 #define LED4_Pin GPIO_PIN_11
